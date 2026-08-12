@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescue Team Deployment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-bg"></div>
+
+  <header class="navbar">
+    <div class="logo">
+      <span class="pulse-icon">🚨</span> Emergency Response Network
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-layout">
+      
+      <!-- Management Controls -->
+      <section class="card">
+        <h2>System Controls</h2>
+        
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="showTab('location')">Location</button>
+          <button class="tab-btn" onclick="showTab('road')">Road</button>
+          <button class="tab-btn" onclick="showTab('team')">Team</button>
+          <button class="tab-btn" onclick="showTab('emergency')">Emergency</button>
+        </div>
+
+        <!-- Form 1: Add Location -->
+        <form id="form-location" class="form-tab active" onsubmit="handleAddLocation(event)">
+          <h3>Add Location</h3>
+          <input type="text" id="loc-name" placeholder="Location Name (e.g. Sector 1)" required>
+          <button type="submit" class="btn btn-primary">Add Location</button>
+        </form>
+
+        <!-- Form 2: Add Road -->
+        <form id="form-road" class="form-tab" onsubmit="handleAddRoad(event)">
+          <h3>Add Road Link</h3>
+          <select id="road-from" required><option value="">From...</option></select>
+          <select id="road-to" required><option value="">To...</option></select>
+          <input type="number" id="road-time" placeholder="Travel Time (mins)" min="1" required>
+          <button type="submit" class="btn btn-primary">Connect Locations</button>
+        </form>
+
+        <!-- Form 3: Add Team -->
+        <form id="form-team" class="form-tab" onsubmit="handleAddTeam(event)">
+          <h3>Add Rescue Team</h3>
+          <input type="text" id="team-id" placeholder="Team ID (e.g. T101)" required>
+          <input type="text" id="team-type" placeholder="Type (e.g. Medical, Fire)" required>
+          <select id="team-loc" required><option value="">Initial Location...</option></select>
+          <button type="submit" class="btn btn-primary">Add Team</button>
+        </form>
+
+        <!-- Form 4: Add Emergency -->
+        <form id="form-emergency" class="form-tab" onsubmit="handleAddEmergency(event)">
+          <h3>Report Emergency</h3>
+          <input type="text" id="em-id" placeholder="Emergency ID (e.g. E1)" required>
+          <input type="text" id="em-type" placeholder="Type (e.g. Flood, Fire)" required>
+          <select id="em-loc" required><option value="">Location...</option></select>
+          <input type="number" id="em-severity" placeholder="Severity (1-5)" min="1" max="5" required>
+          <input type="number" id="em-people" placeholder="Affected People" min="0" required>
+          <button type="submit" class="btn btn-danger">Report Emergency</button>
+        </form>
+      </section>
+
+      <!-- Action & Strategy Panel -->
+      <section class="card">
+        <h2>Operations & Dispatch</h2>
+        <div class="action-buttons">
+          <button class="btn btn-deploy" onclick="deployTeam()">🚀 Deploy Highest Priority</button>
+          <button class="btn btn-secondary" onclick="compareStrategies()">📊 Compare Strategies</button>
+        </div>
+
+        <div id="output-box" class="output-console">
+          <p class="placeholder-text">System ready. Perform actions to see real-time dispatch routes and priority calculation.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Data Dashboards -->
+    <div class="grid-three">
+      <div class="card">
+        <h3>📍 Locations & Roads</h3>
+        <ul id="list-locations" class="data-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>🚒 Rescue Teams</h3>
+        <ul id="list-teams" class="data-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>⚠️ Active Emergencies</h3>
+        <ul id="list-emergencies" class="data-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
